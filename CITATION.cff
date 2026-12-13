@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite the independent working paper when referring to this research."
+title: "When Does Residual Growth Help? Capacity and Data Selection in Qwen2.5"
+authors:
+  - name: "Bahiskara Ananda Arryanto"
+    affiliation: "Universitas Pembangunan Nasional Veteran Jawa Timur"
+version: "1.4"
+repository-code: "https://github.com/kyrozepto/residual-growth"
+url: "https://github.com/kyrozepto/residual-growth/blob/main/paper/residual-growth.pdf"

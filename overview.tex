@@ -1,0 +1,39 @@
+% Width in TeX points. Arrows between panels denote research questions.
+\definecolor{navy}{HTML}{155575}
+\definecolor{warm}{HTML}{A34821}
+\definecolor{slate}{HTML}{334755}
+\begin{tikzpicture}[x=1pt,y=-1pt,every node/.style={font=\sffamily\small,text=slate,inner sep=0pt},
+ title/.style={font=\sffamily\bfseries\small,text=navy},
+ box/.style={rounded corners=2pt,fill=navy!8,minimum height=14pt,minimum width=30pt},
+ flow/.style={->,>=stealth,draw=navy,line width=.8pt}]
+\foreach \x in {0,157,314}
+  \draw[navy!32,rounded corners=3pt] (\x,0) rectangle +(146,97);
+\foreach \x in {146,303} \draw[flow] (\x,48) -- +(11,0);
+\node[title] at (73,12) {1\quad Combine adapters};
+\node[title] at (230,12) {2\quad Vary active rank};
+\node[title] at (387,12) {3\quad Select examples};
+\node at (73,26) {0.5B \enspace / \enspace after each round};
+\node at (230,26) {7B \enspace / \enspace shuffled data};
+\node at (387,26) {7B \enspace / \enspace fixed rank 12};
+\node[box,minimum width=74pt] at (73,43) {Trained block};
+\draw[flow] (73,50) -- (73,55) -| (37,62);
+\draw[flow] (73,55) -| (109,62);
+\node[box,minimum width=64pt,align=center,minimum height=27pt] at (37,76) {Merge into\\frozen base};
+\node[box,minimum width=64pt,align=center,minimum height=27pt] at (109,76) {Keep training\\and expand};
+\foreach \name/\yy/\a/\b/\c in {Fixed/43/4/4/4,Grow/61/4/8/12,Fixed/79/12/12/12}{
+ \node[anchor=west] at (165,\yy) {\name};
+ \foreach \xx/\r in {210/\a,243/\b,276/\c}{
+   \pgfmathtruncatemacro{\shadeval}{3*\r}
+   \node[box,fill=navy!\shadeval,minimum width=28pt] at (\xx,\yy) {\r};
+ }}
+\node[box,minimum width=96pt] at (387,43) {192 candidates};
+\foreach \xx/\name in {341/Shuffle,387/High loss,433/Residual}{
+ \draw[flow] (387,50) -- (387,54) -| (\xx,61);
+ \node[box,minimum width=43pt] at (\xx,68) {\name};}
+\node at (387,86) {Compare loss and time};
+\fill[navy!6,rounded corners=2pt] (0,104) rectangle (460,131);
+\node[title,anchor=west] at (7,117.5) {4\quad Test transfer};
+\node[align=center] at (184,117.5) {7B probe: one update per candidate\\Measure loss on 64 other crops};
+\draw[flow,dashed,draw=warm] (266,117.5) -- (290,117.5);
+\node[align=center,text=warm] at (375,117.5) {\textbf{Proposed:} 16 updates per group\\Compare two independent panels};
+\end{tikzpicture}

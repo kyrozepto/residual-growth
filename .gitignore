@@ -1,0 +1,13 @@
+__pycache__/
+.venv/
+.pytest_cache/
+*.pyc
+*.log
+*.aux
+*.pt
+*.npz
+*.safetensors
+.env*
+outputs/
+*.pdf
+!paper/*.pdf
